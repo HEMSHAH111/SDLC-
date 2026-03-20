@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDLC Blog | Group 53-55 Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .group-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* SDLC Phase Cards */
+        .phase-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            height: 100%;
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .phase-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(67, 97, 238, 0.2);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .phase-card .icon-box {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .phase-card:hover .icon-box {
+            color: white;
+        }
+
+        /* Section Headings */
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Diagram Section */
+        .img-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Comment Section */
+        .comment-box {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        #commentList .list-group-item {
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #eee;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: #aaa;
+            padding: 50px 0 20px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-code-branch me-2"></i>SDLC BLOG</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#intro">Introduction</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#phases">Phases</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#example">Example</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#comments">Discussion</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="display-4">SDLC Basics</h1>
+            <p class="lead mb-4">Mastering the Software Development Life Cycle for High-Quality Engineering</p>
+            <div class="d-inline-block group-badge">
+                <i class="fas fa-users me-2"></i> Created by: Groups 53, 54, 55
+            </div>
+        </div>
+    </header>
+
+    <section id="intro" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title">What is SDLC?</h2>
+                    <p>In simple words, the <strong>Software Development Life Cycle (SDLC)</strong> is a step-by-step "roadmap" or process used by software industries to design, develop, and test high-quality software.</p>
+                    <p>Think of it like building a house: you don't just start laying bricks. You first plan the budget, create a blueprint, hire builders, and finally inspect the house before moving in. SDLC ensures that the final software meets customer expectations and is completed within time and cost estimates.</p>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="Software Engineering" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="section-title d-inline-block">The SDLC Cycle</h2>
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-10 col-lg-8">
+                    <div class="p-4 bg-white shadow rounded">
+                        
+                        <p class="text-muted mt-3 italic small">Figure 1: The iterative nature of modern SDLC models.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="phases" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mx-auto mb-5" style="max-width: fit-content;">Core SDLC Phases</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-lightbulb"></i></div>
+                        <h4>Planning</h4>
+                        <p class="small">Defining goals, scope, and resources needed for the project.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-search"></i></div>
+                        <h4>Analysis</h4>
+                        <p class="small">Gathering detailed requirements from stakeholders and users.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-pencil-ruler"></i></div>
+                        <h4>Design</h4>
+                        <p class="small">Creating blueprints for architecture, UI, and data flow.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-code"></i></div>
+                        <h4>Development</h4>
+                        <p class="small">Actual coding of the software based on design documents.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-vial"></i></div>
+                        <h4>Testing</h4>
+                        <p class="small">Checking for bugs and ensuring software meets requirements.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-rocket"></i></div>
+                        <h4>Deployment</h4>
+                        <p class="small">Releasing the software to the live production environment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3">
+                    <div class="card phase-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-tools"></i></div>
+                        <h4>Maintenance</h4>
+                        <p class="small">Updating software and fixing issues after release.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2 class="section-title text-white">Why is SDLC Important?</h2>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent me-2"></i> Provides a structured framework.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent me-2"></i> Enhances project transparency.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent me-2"></i> Minimizes development risks.</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-accent me-2"></i> Ensures high software quality.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="example" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Real-Life Example: E-Commerce Web</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-5 order-lg-2">
+                    <div class="img-container mb-4">
+                        
+                    </div>
+                </div>
+                <div class="col-lg-7 order-lg-1">
+                    <div class="card border-0 shadow-sm p-4 bg-light">
+                        <h5>How we use SDLC for a Shopping Site:</h5>
+                        <hr>
+                        <ul>
+                            <li><strong>Planning:</strong> Decide to sell clothes online; set a $5000 budget.</li>
+                            <li><strong>Design:</strong> Draw wireframes of the Cart and Checkout pages.</li>
+                            <li><strong>Development:</strong> Write HTML, CSS, and JS code for the site.</li>
+                            <li><strong>Testing:</strong> Check if the "Buy Now" button actually works.</li>
+                            <li><strong>Deployment:</strong> Launch the website on a domain like <code>myshop.com</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comments" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="comment-box shadow-sm">
+                        <h3 class="mb-4">Leave a Comment</h3>
+                        <div class="mb-3">
+                            <input type="text" id="userName" class="form-control mb-2" placeholder="Your Name">
+                            <textarea id="commentText" class="form-control" rows="3" placeholder="What do you think about SDLC?"></textarea>
+                        </div>
+                        <button class="btn btn-primary px-4" onclick="addComment()">Post Comment</button>
+                        
+                        <hr class="my-4">
+                        
+                        <h4>Recent Comments</h4>
+                        <ul id="commentList" class="list-group list-group-flush mt-3">
+                            <li class="list-group-item bg-transparent">
+                                <strong>Prof. Gupta:</strong> Great explanation for beginners!
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <h4 class="text-white">SDLC Project</h4>
+                    <p>Academic Purpose Only - College Project 2026</p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="row mt-4">
+                <div class="col-md-4"><h6>Group 53</h6></div>
+                <div class="col-md-4"><h6>Group 54</h6></div>
+                <div class="col-md-4"><h6>Group 55</h6></div>
+            </div>
+            <p class="mt-4 mb-0 small">&copy; 2026 SDLC Blog. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function addComment() {
+            const nameInput = document.getElementById('userName');
+            const commentInput = document.getElementById('commentText');
+            const commentList = document.getElementById('commentList');
+
+            if (nameInput.value.trim() === "" || commentInput.value.trim() === "") {
+                alert("Please fill in both name and comment.");
+                return;
+            }
+
+            // Create new comment element
+            const newComment = document.createElement('li');
+            newComment.className = "list-group-item bg-transparent";
+            newComment.innerHTML = `<strong>${nameInput.value}:</strong> ${commentInput.value}`;
+
+            // Add to list
+            commentList.prepend(newComment);
+
+            // Clear inputs
+            nameInput.value = "";
+            commentInput.value = "";
+        }
+    </script>
+</body>
+</html>
